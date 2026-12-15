@@ -75,6 +75,33 @@ body[data-palette="workspace"] .workspace-shortcuts button.active{background:#c2
 .habit-create-actions{display:flex;gap:8px;grid-column:1/-1;padding-top:4px}
 .habit-cancel{padding:0 14px;border:1px solid #697351;background:transparent;color:#f0ead7;cursor:pointer}
 .workspace-footnote{margin:13px 2px;color:#a4a28d;font-size:10px}
+.workspace-habit-form>p{margin:0 0 17px;color:#c8c4b3;font-size:12px}
+.workspace-habit-form label{display:grid;gap:6px;margin:0 0 13px;color:#c2ad65;font-size:9px;letter-spacing:.13em}
+.workspace-habit-form .field{width:100%;min-height:40px;border-color:#697351;background:#202718;color:#f0ead7;font-size:12px}
+.workspace-habit-form .field:focus{border-color:#c2ad65;box-shadow:0 0 0 2px #c2ad6528}
+.workspace-habit-form textarea.field{min-height:82px;resize:vertical}
+.workspace-habit-form .habit-create-actions{display:flex;gap:9px;grid-column:1/-1;margin-top:8px}
+.habit-edit{border:0;background:transparent;color:#c2ad65;padding:5px;font-size:9px;cursor:pointer}
+.habit-edit:hover{text-decoration:underline}
+.workspace-page+.workspace-footnote{padding-bottom:15px}
+.media-meta{flex-wrap:wrap;align-items:flex-start}
+.media-meta>div{flex:1 1 100%}
+.media-meta>.btn{flex:1 1 auto;min-width:72px}
+.poster-custom{background:radial-gradient(ellipse at 70% 20%,#c2ad6555,transparent 43%),linear-gradient(145deg,#303b25,#202718 78%)}
+.cover-custom{background:radial-gradient(ellipse at 35% 18%,#c2ad6566,transparent 47%),linear-gradient(145deg,#697351,#303b25 60%,#202718)}
+.sport-plan-section{margin-top:20px;padding:22px;border:1px solid color-mix(in srgb,var(--domain-bright) 42%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--domain-dark) 94%,transparent),var(--domain-deep));box-shadow:0 12px 32px #0003}
+.sport-plan-list{display:grid;gap:9px}
+.sport-plan-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--domain-soft) 30%,transparent)}
+.sport-plan-card>div>span{color:var(--domain-soft);font-size:8px;letter-spacing:.14em}
+.sport-plan-card h3{margin:4px 0;font-size:16px;font-weight:400}
+.sport-plan-card p{margin:0;color:color-mix(in srgb,var(--domain-ink) 72%,var(--domain-mid));font-size:11px}
+.sport-plan-actions{display:flex;gap:7px;flex:none}
+.run-import-row{display:grid;justify-items:start;gap:7px;margin-top:14px;padding-top:13px;border-top:1px solid color-mix(in srgb,var(--domain-soft) 25%,transparent)}
+.run-import-row small{color:color-mix(in srgb,var(--domain-ink) 68%,var(--domain-mid));font-size:9px}
+.activity-row>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.activity-remove{border:0;background:transparent;color:color-mix(in srgb,var(--domain-ink) 55%,var(--domain-mid));font-size:17px;cursor:pointer}
+.activity-remove:hover{color:var(--domain-bright)}
 @media(max-width:900px){.workspace-hero{grid-template-columns:1fr 1fr;gap:24px}.habit-table-head,.habit-row{grid-template-columns:minmax(160px,1fr) minmax(245px,1.3fr) 65px;gap:10px}.habit-days{gap:4px}.habit-create{grid-template-columns:1fr 1fr}.habit-create>div:first-child{grid-column:1/-1}}
 @media(max-width:650px){.workspace-hero{grid-template-columns:1fr;padding-top:8px}.workspace-cover{min-height:190px;aspect-ratio:1.75}.workspace-summary{gap:7px;margin-bottom:24px}.workspace-summary>article{min-height:115px;padding:12px}.workspace-summary>article>strong{font-size:27px}.workspace-summary>article>span{font-size:7px}.workspace-summary>article>small{font-size:8px}.workspace-tracker{padding:15px 12px}.workspace-tracker-head{align-items:flex-start;flex-direction:column}.workspace-week-picker{align-self:flex-end}.habit-table{overflow-x:auto}.habit-table-head,.habit-row{min-width:590px}.habit-create{grid-template-columns:1fr}.habit-create>div:first-child,.habit-create-actions{grid-column:auto}}
+@media(max-width:560px){.media-meta>.btn{flex:1 1 calc(50% - 7px)}.sport-plan-section{padding:16px}.sport-plan-card{align-items:flex-start;flex-direction:column}.sport-plan-actions{width:100%}.sport-plan-actions .btn{flex:1}.run-import-row{width:100%}}
 @media(prefers-reduced-motion:reduce){.workspace-add-button,.habit-day,.workspace-summary-bar i{transition:none}}

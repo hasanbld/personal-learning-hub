@@ -14,6 +14,10 @@ A beginner-friendly, local-first learning dashboard built with plain HTML, CSS, 
 - scripts/learning.js — learning tracker and progress display.
 - scripts/library-and-media.js — resources, projects, and media catalogs/views. Poster and cover URLs plus the manually maintained IMDb ratings live here.
 - scripts/sport.js — running and body-building views.
+
+Books and films can be added to the local library, edited, and removed. Training plans and workout logs can also be managed locally. Runs may be entered manually or imported from GPX / TCX files.
+
+Direct Strava API sign-in is not configured: Strava requires OAuth and a client secret during token exchange, so a small server-side component is needed to keep credentials private. The local GPX / TCX import works with activity exports without account credentials.
 - scripts/app.js — navigation, forms, and click/change handlers.
 - detail.js — saved item detail page.
 

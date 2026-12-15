@@ -1,0 +1,225 @@
+/* Corner navigation: a fixed white quarter-circle across every section theme. */
+aside.sun-menu {
+  position: fixed !important;
+  z-index: 90 !important;
+  inset: 0 auto auto 0 !important;
+  width: 72px !important;
+  height: 72px !important;
+  max-height: 72px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  transition: width 260ms cubic-bezier(.2,.75,.2,1), height 260ms cubic-bezier(.2,.75,.2,1) !important;
+}
+
+aside.sun-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #FCFCF0 !important;
+  clip-path: circle(72px at 0 0) !important;
+  transition: clip-path 260ms cubic-bezier(.2,.75,.2,1) !important;
+}
+
+body[data-palette] aside.sun-menu::before,
+body[data-palette] aside.sun-menu:hover::before,
+body[data-palette] aside.sun-menu.is-open::before {
+  background: #FCFCF0 !important;
+}
+
+aside.sun-menu:hover,
+aside.sun-menu.is-open {
+  width: 238px !important;
+  height: 238px !important;
+  max-height: min(238px, calc(100vh - 12px)) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+aside.sun-menu:hover::before,
+aside.sun-menu.is-open::before {
+  clip-path: circle(252px at 0 0) !important;
+  background: #FCFCF0 !important;
+}
+
+.sun-trigger,
+aside.sun-menu .sun-trigger,
+aside.sun-menu:hover .sun-trigger,
+aside.sun-menu.is-open .sun-trigger {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: 4px !important;
+  left: 4px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #323303 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: pointer;
+}
+
+.sun-trigger:hover,
+.sun-trigger:focus-visible {
+  background: transparent !important;
+  outline: none !important;
+}
+
+.hamburger,
+body[data-palette] aside.sun-menu .hamburger {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  color: #323303 !important;
+}
+
+.hamburger svg {
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+  overflow: visible;
+}
+
+.hamburger svg path {
+  fill: none !important;
+  stroke: #323303 !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+}
+
+aside.sun-menu label {
+  display: none !important;
+}
+
+aside.sun-menu nav.sun-nav {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  margin: 68px 0 0 !important;
+  padding: 0 8px !important;
+  visibility: hidden !important;
+}
+
+aside.sun-menu:hover nav.sun-nav,
+aside.sun-menu.is-open nav.sun-nav {
+  visibility: visible !important;
+}
+
+aside.sun-menu nav.sun-nav button,
+body[data-palette] aside.sun-menu nav.sun-nav button {
+  position: relative !important;
+  flex: none !important;
+  min-width: 0 !important;
+  width: max-content !important;
+  max-width: 190px !important;
+  min-height: 30px !important;
+  margin: 0 0 0 var(--menu-left, 10px) !important;
+  padding: 6px 8px !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #202D33 !important;
+  -webkit-text-fill-color: #202D33 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  font: 13px/1.2 "Times New Roman", Times, serif !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(var(--menu-start-x, 0), var(--menu-start-y, 0)) rotate(14deg) skewX(-3deg);
+  animation: none !important;
+}
+
+aside.sun-menu nav.sun-nav button:nth-child(1) { --menu-left: 42px; --menu-start-x: 126px; --menu-start-y: -48px; --menu-delay: 0ms; --menu-tilt: -4deg; }
+aside.sun-menu nav.sun-nav button:nth-child(2) { --menu-left: 27px; --menu-start-x: 100px; --menu-start-y: -72px; --menu-delay: 55ms; --menu-tilt: 0deg; }
+aside.sun-menu nav.sun-nav button:nth-child(3) { --menu-left: 12px; --menu-start-x: 74px; --menu-start-y: -94px; --menu-delay: 110ms; --menu-tilt: 4deg; }
+
+aside.sun-menu:hover nav.sun-nav button,
+aside.sun-menu.is-open nav.sun-nav button {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  animation: menuArcIn 360ms cubic-bezier(.2,.75,.2,1) var(--menu-delay) both !important;
+}
+
+aside.sun-menu nav.sun-nav button:hover,
+aside.sun-menu nav.sun-nav button.active {
+  background: #C9C9C1 !important;
+  color: #202D33 !important;
+  -webkit-text-fill-color: #202D33 !important;
+}
+
+aside.sun-menu nav.sun-nav button::before,
+aside.sun-menu nav.sun-nav button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4px -8px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 75% 50%, #76B0CC88, #FCFCF077 42%, transparent 76%);
+  filter: blur(5px);
+}
+
+aside.sun-menu:hover nav.sun-nav button::before,
+aside.sun-menu.is-open nav.sun-nav button::before {
+  animation: menuDust 560ms ease-out var(--menu-delay) both;
+}
+
+aside.sun-menu nav.sun-nav button::after {
+  inset: 0 -6px;
+  background-image: radial-gradient(circle, #76B0CC 0 1px, transparent 1.8px), radial-gradient(circle, #C9C9C1 0 1px, transparent 2px);
+  background-size: 17px 15px, 23px 20px;
+  background-position: 2px 3px, 8px 9px;
+  filter: none;
+}
+
+aside.sun-menu:hover nav.sun-nav button::after,
+aside.sun-menu.is-open nav.sun-nav button::after {
+  animation: menuDust 620ms ease-out var(--menu-delay) both;
+}
+
+@keyframes menuArcIn {
+  0% { opacity: 0; transform: translate(var(--menu-start-x), var(--menu-start-y)) rotate(25deg) skewX(-7deg); }
+  72% { opacity: 1; transform: translate(5px, 1px) rotate(var(--menu-tilt)) skewX(-1deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(var(--menu-tilt)) skewX(0); }
+}
+
+@keyframes menuDust {
+  0% { opacity: 0; transform: translate(14px, -4px) scale(.72); }
+  34% { opacity: .65; }
+  100% { opacity: 0; transform: translate(-8px, 8px) scale(1.08); }
+}
+
+@media (max-height: 310px) {
+  aside.sun-menu:hover,
+  aside.sun-menu.is-open { height: calc(100vh - 8px) !important; }
+  aside.sun-menu nav.sun-nav { margin-top: 54px !important; gap: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  aside.sun-menu,
+  aside.sun-menu::before { transition-duration: 1ms !important; }
+  aside.sun-menu:hover nav.sun-nav button,
+  aside.sun-menu.is-open nav.sun-nav button,
+  aside.sun-menu:hover nav.sun-nav button::before,
+  aside.sun-menu:hover nav.sun-nav button::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

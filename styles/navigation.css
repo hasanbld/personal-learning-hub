@@ -1,0 +1,33 @@
+/* The corner menu draws its labels along a single quarter-circle sweep. */
+aside.sun-menu{transition:width .52s cubic-bezier(.2,.75,.2,1),height .52s cubic-bezier(.2,.75,.2,1),background .4s}
+.sun-trigger{display:flex;justify-content:flex-start;gap:8px}
+.hamburger{width:30px;height:30px;display:grid;place-items:center;color:#323303;flex:none}
+.hamburger svg{display:block;width:30px;height:30px;overflow:visible}
+.hamburger path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.sun-menu:not(:hover):not(:focus-within) label{opacity:0;color:#FCFCF0;pointer-events:none}
+aside.sun-menu:hover label,aside.sun-menu:focus-within label{opacity:1;color:#FCFCF0;text-shadow:0 0 5px #FCFCF099;transition:opacity .28s .24s}
+aside.sun-menu nav button{--sx:150px;--sy:-110px;--mx:100px;--my:-60px;--ex:25px;--ey:-18px;--wait:0s;opacity:0;transform:translate(var(--sx),var(--sy)) rotate(18deg) scale(.92);animation:none!important}
+aside.sun-menu:hover nav button,aside.sun-menu:focus-within nav button{opacity:1;animation:menuArcIn 1.08s cubic-bezier(.2,.75,.2,1) calc(var(--wait) + .12s) both!important}
+aside.sun-menu nav button:nth-child(1){--sx:172px;--sy:-101px;--mx:120px;--my:-62px;--ex:43px;--ey:-16px;--wait:0s}
+aside.sun-menu nav button:nth-child(2){--sx:144px;--sy:-139px;--mx:99px;--my:-83px;--ex:34px;--ey:-27px;--wait:.14s}
+aside.sun-menu nav button:nth-child(3){--sx:105px;--sy:-174px;--mx:69px;--my:-105px;--ex:22px;--ey:-37px;--wait:.28s}
+aside.sun-menu nav button:nth-child(4){--sx:64px;--sy:-207px;--mx:40px;--my:-128px;--ex:10px;--ey:-45px;--wait:.42s}
+aside.sun-menu nav button:before{content:"";position:absolute;z-index:-1;left:-22%;right:-9%;top:-7px;bottom:-18px;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 76% 36%,#FCFCF0b5 0%,#C9C9C17d 20%,#95964365 44%,transparent 74%),radial-gradient(ellipse at 30% 74%,#FCFCF05c 0%,#C9C9C13b 28%,transparent 66%);filter:blur(7px);transform-origin:right center;animation:none}
+aside.sun-menu:hover nav button:before,aside.sun-menu:focus-within nav button:before{animation:dustTrail 2.55s ease-out calc(var(--wait) + .12s) both}
+aside.sun-menu nav button:after{content:"";position:absolute;z-index:-1;left:-27%;right:6%;top:0;height:100%;opacity:0;pointer-events:none;background-image:radial-gradient(circle,#FCFCF0 0 1px,transparent 1.8px),radial-gradient(circle,#C9C9C1 0 1px,transparent 2px),radial-gradient(circle,#959643 0 1px,transparent 2px);background-size:19px 17px,27px 23px,31px 29px;background-position:4px 2px,12px 8px,19px 4px;mask-image:radial-gradient(ellipse at 72% 40%,#000 0%,#0009 45%,transparent 78%);animation:none}
+aside.sun-menu:hover nav button:after,aside.sun-menu:focus-within nav button:after{animation:dustSpecks 2.85s ease-out calc(var(--wait) + .12s) both}
+@keyframes menuArcIn{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(22deg) scale(.88)}38%{opacity:.92;transform:translate(var(--mx),var(--my)) rotate(12deg) scale(.96)}72%{opacity:1;transform:translate(var(--ex),var(--ey)) rotate(-3deg) scale(1.015)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+@keyframes dustTrail{0%{opacity:0;transform:translate(20px,-8px) scale(.5)}28%{opacity:.94;transform:translate(10px,-3px) scale(.86)}66%{opacity:.7;transform:translate(1px,7px) scale(1.06)}100%{opacity:.06;transform:translate(-8px,15px) scale(1.18)}}
+@keyframes dustSpecks{0%{opacity:0;transform:translate(15px,-7px) scale(.7)}30%{opacity:.82;transform:translate(7px,-2px) scale(1)}72%{opacity:.36;transform:translate(-2px,8px) scale(1.08)}100%{opacity:0;transform:translate(-9px,16px) scale(1.16)}}
+@media(prefers-reduced-motion:reduce){aside.sun-menu:hover nav button,aside.sun-menu:focus-within nav button,aside.sun-menu:hover nav button:before,aside.sun-menu:hover nav button:after{animation:none!important;opacity:1;transform:none}}
+
+aside.sun-menu:hover .sun-trigger,aside.sun-menu:focus-within .sun-trigger{background:#FCFCF0;color:#323303}
+.hamburger{color:#323303}
+
+header{position:relative;justify-content:center;padding-left:0!important;padding-right:0!important}
+.workspace-label{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap}
+header time{position:absolute;right:clamp(16px,5vw,72px);margin-left:0}
+.card[data-detail]{cursor:pointer}
+.card:not([data-detail]){cursor:default}
+.card:not([data-detail]):after{content:none}
+@media(max-width:520px){header time{display:none}.workspace-label{font-size:9px}}

@@ -1,0 +1,33 @@
+/* Top-left menu and centered sticky section navigation */
+aside.sun-menu{position:fixed!important;top:0!important;left:0!important;z-index:70!important}
+main>header{position:sticky!important;top:0!important;z-index:45!important;height:72px!important;padding:0 20px 0 0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;background:#000!important;border-bottom:1px solid #626317!important;isolation:isolate}
+.workspace-label{position:absolute!important;left:clamp(94px,8vw,142px)!important;right:auto!important;transform:none!important;z-index:1;white-space:nowrap}
+.workspace-shortcuts{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;max-width:calc(100% - 330px)}
+.workspace-shortcuts button{flex:none;border:1px solid transparent;background:transparent;color:#d8d6c7;padding:8px 10px;font:10px "Times New Roman",Times,serif;letter-spacing:.04em;transition:background .18s,border-color .18s,color .18s}
+.workspace-shortcuts button:hover{border-color:#959643;color:#fff}
+.workspace-shortcuts button.active{background:#959643;border-color:#959643;color:#080808}
+body[data-palette="sport"] .workspace-shortcuts button.active{background:#3DFF98;border-color:#3DFF98}
+body[data-palette="cinema"] .workspace-shortcuts button.active{background:#FFA7CA;border-color:#FFA7CA}
+body[data-palette="books"] .workspace-shortcuts button.active{background:#FFAB61;border-color:#FFAB61}
+main>header time{position:static!important;right:auto!important;margin-left:auto!important;white-space:nowrap}
+@media(max-width:1050px){.workspace-label,main>header time{display:none!important}.workspace-shortcuts{left:calc(50% + 64px);width:calc(100% - 128px);max-width:none;transform:translate(-50%,-50%);justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.workspace-shortcuts::-webkit-scrollbar{display:none}.workspace-shortcuts button{padding:8px 9px}}
+@media(max-width:520px){main>header{height:64px!important;padding:0!important}.workspace-shortcuts{left:calc(50% + 64px);width:calc(100% - 128px)}.workspace-shortcuts button{padding:8px;font-size:10px}.mobile{display:none!important}aside.sun-menu{z-index:70!important}}
+/* Refined curved menu entrance: set the label back inside the top-left quarter circle */
+aside.sun-menu nav button{transform-origin:right center}
+aside.sun-menu nav button:nth-child(1){--rest-x:0px;--rest-rotate:-2.5deg;--rest-skew:-3deg}
+aside.sun-menu nav button:nth-child(2){--rest-x:-5px;--rest-rotate:-1deg;--rest-skew:-1.5deg}
+aside.sun-menu nav button:nth-child(3){--rest-x:-10px;--rest-rotate:1deg;--rest-skew:1.5deg}
+aside.sun-menu nav button:nth-child(4){--rest-x:-15px;--rest-rotate:2.5deg;--rest-skew:3deg}
+@keyframes menuArcIn{
+  0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(34deg) skewX(-8deg) scale(.88)}
+  36%{opacity:.92;transform:translate(var(--mx),var(--my)) rotate(19deg) skewX(-5deg) scale(.96)}
+  72%{opacity:1;transform:translate(var(--ex),var(--ey)) rotate(7deg) skewX(-2deg) scale(1.015)}
+  100%{opacity:1;transform:translate(var(--rest-x),0) rotate(var(--rest-rotate)) skewX(var(--rest-skew)) scale(1)}
+}
+/* Actual rotatable anatomy model and clearer first-screen navigation */
+.anatomy-stage.actual-anatomy-stage{height:490px;min-height:490px;display:block;position:relative;overflow:hidden;perspective:none;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--domain-mid) 35%,var(--domain-deep)),var(--domain-deep) 72%);border:1px solid color-mix(in srgb,var(--domain-soft) 38%,transparent)}
+.anatomy-stage.actual-anatomy-stage:active{cursor:grabbing}
+.anatomy-model-viewer{display:block;width:100%;height:100%;min-height:490px;background-color:transparent;--poster-color:transparent;--progress-bar-color:var(--domain-bright);--progress-bar-height:3px;--progress-mask:linear-gradient(90deg,transparent,var(--domain-deep))}
+.model-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--domain-soft);font:12px "Times New Roman",Times,serif}
+.model-note{line-height:1.8}.model-source{color:var(--domain-bright);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--domain-bright) 45%,transparent)}.model-source:hover{color:var(--domain-ink)}
+/* Keep MENU visible in the white quarter-circle, even before hover */

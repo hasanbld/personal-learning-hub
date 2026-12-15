@@ -1,0 +1,100 @@
+/* Main dashboard palette from the supplied blue-gray swatches */
+:root{--bg:#202D33;--panel:#445B66;--line:#778E99;--text:#FCFCF0;--muted:#76B0CC;--dim:#778E99;--acid:#61CCFF;color-scheme:dark}
+body,main,#app{background:#202D33!important;color:#FCFCF0}
+main>header{background:#202D33!important;border-color:#778E99!important}
+#app{background:transparent!important}
+.metric,.panel,.goal,.card{background:#445B66!important;border-color:#778E99!important;color:#FCFCF0}
+.metric label,.metric small,.panel .meta,.muted{color:#76B0CC}
+.btn{border-color:#778E99;color:#FCFCF0}
+.btn.primary{background:#61CCFF!important;border-color:#61CCFF!important;color:#202D33!important}
+.link{color:#61CCFF}
+.bar,.cardbar{background:#202D33}
+.bar span,.cardbar span,.detail-progress span{background:#61CCFF}
+.goal{background:linear-gradient(125deg,#445B66,#202D33)!important;border-color:#778E99!important}
+.hero-dust{filter:blur(13px);background:radial-gradient(ellipse at 50% 55%,#61CCFFaa 0%,#76B0CC66 31%,#FCFCF044 48%,transparent 74%)}
+.workspace-shortcuts button.active{background:#61CCFF!important;border-color:#61CCFF!important;color:#202D33!important}
+
+/* Compact white corner menu with only the three requested links */
+aside.sun-menu{position:fixed!important;inset:0 auto auto 0!important;width:88px!important;height:88px!important;max-height:88px!important;overflow:hidden!important;background:transparent!important;border:0!important;box-shadow:none!important;clip-path:none!important;transition:width .3s cubic-bezier(.2,.75,.2,1),height .3s cubic-bezier(.2,.75,.2,1)!important}
+aside.sun-menu:before{background:#FCFCF0!important;clip-path:circle(88px at 0 0)!important;transition:clip-path .3s cubic-bezier(.2,.75,.2,1)!important}
+aside.sun-menu:hover,aside.sun-menu:focus-within{width:220px!important;height:270px!important;max-height:calc(100vh - 14px)!important;background:transparent!important;border:0!important;box-shadow:none!important}
+aside.sun-menu:hover:before,aside.sun-menu:focus-within:before{clip-path:ellipse(250px 300px at 0 0)!important;background:#FCFCF0!important}
+.sun-trigger{left:5px!important;top:5px!important;width:58px!important;height:58px!important;background:transparent!important;transform:none!important}
+.sun-trigger:hover{transform:none!important}
+aside.sun-menu label{display:none!important}
+aside.sun-menu .sun-trigger,aside.sun-menu:hover .sun-trigger,aside.sun-menu:focus-within .sun-trigger{background:transparent!important;color:#202D33!important}
+aside.sun-menu nav{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;width:100%!important;margin:95px 0 0!important;padding:0 10px!important}
+aside.sun-menu nav button{width:max-content!important;max-width:calc(100% - 8px)!important;min-height:28px!important;padding:6px 8px!important;margin-left:var(--row-left,0px)!important;background:transparent!important;border:0!important;color:#202D33!important;-webkit-text-fill-color:#202D33!important;-webkit-text-stroke:0!important;text-shadow:none!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important}
+aside.sun-menu nav button:hover,aside.sun-menu nav button.active{background:#76B0CC!important;color:#202D33!important}
+aside.sun-menu nav button:nth-child(1){--sx:90px;--sy:-85px;--mx:52px;--my:-49px;--ex:18px;--ey:-12px;--wait:0s;--row-left:28px}
+aside.sun-menu nav button:nth-child(2){--sx:76px;--sy:-105px;--mx:43px;--my:-62px;--ex:12px;--ey:-18px;--wait:.09s;--row-left:18px}
+aside.sun-menu nav button:nth-child(3){--sx:62px;--sy:-124px;--mx:34px;--my:-75px;--ex:7px;--ey:-24px;--wait:.18s;--row-left:9px}
+aside.sun-menu:hover nav button,aside.sun-menu:focus-within nav button{animation:menuItemArrival .58s cubic-bezier(.2,.75,.2,1) calc(var(--wait) + .03s) both!important}
+aside.sun-menu:hover nav button:before,aside.sun-menu:focus-within nav button:before{animation:dustTrail .8s ease-out calc(var(--wait) + .03s) both!important}
+aside.sun-menu:hover nav button:after,aside.sun-menu:focus-within nav button:after{animation:dustSpecks .85s ease-out calc(var(--wait) + .03s) both!important}
+@keyframes menuItemArrival{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(23deg) skewX(-6deg) scale(.92)}55%{opacity:1;transform:translate(var(--mx),var(--my)) rotate(9deg) skewX(-2deg) scale(1.01)}100%{opacity:1;transform:translate(var(--ex),var(--ey)) rotate(0) skewX(0) scale(1)}}
+.workspace-label{display:none!important}
+.workspace-shortcuts>button:nth-child(-n+3){animation:stickyLinkDrop .68s cubic-bezier(.2,.75,.2,1) both}
+.workspace-shortcuts>button:nth-child(1){animation-delay:.04s}
+.workspace-shortcuts>button:nth-child(2){animation-delay:.14s}
+.workspace-shortcuts>button:nth-child(3){animation-delay:.24s}
+@keyframes stickyLinkDrop{0%{opacity:0;transform:translateY(-18px) rotate(-.8deg)}70%{opacity:1;transform:translateY(2px) rotate(.25deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.workspace-shortcuts>button:nth-child(-n+3){animation:none!important;opacity:1}aside.sun-menu:hover nav button,aside.sun-menu:focus-within nav button{animation:none!important;opacity:1;transform:none}}
+
+/* Extend the selected section palette across the complete application shell. */
+body[data-palette="sport"]{--bg:#27332C;--panel:#27332C;--line:#62997C;--text:#f3fff8;--muted:#5ACC8F;--dim:#62997C;--acid:#3DFF98}
+body[data-palette="cinema"]{--bg:#33121F;--panel:#33121F;--line:#997382;--text:#fff6fa;--muted:#CCADBA;--dim:#997382;--acid:#FFA7CA}
+body[data-palette="books"]{--bg:#332213;--panel:#332213;--line:#998777;--text:#fff8ef;--muted:#CC9E76;--dim:#998777;--acid:#FFAB61}
+body[data-palette="sport"],body[data-palette="cinema"],body[data-palette="books"]{background:var(--domain-deep)!important;color:var(--domain-ink)!important}
+body[data-palette="sport"] main,body[data-palette="cinema"] main,body[data-palette="books"] main,
+body[data-palette="sport"] main>header,body[data-palette="cinema"] main>header,body[data-palette="books"] main>header,
+body[data-palette="sport"] #app,body[data-palette="cinema"] #app,body[data-palette="books"] #app,
+body[data-palette="sport"] .mobile,body[data-palette="cinema"] .mobile,body[data-palette="books"] .mobile{background:var(--domain-deep)!important;color:var(--domain-ink)!important}
+body[data-palette="sport"] #app,body[data-palette="cinema"] #app,body[data-palette="books"] #app{width:100%;max-width:none;margin:0;padding:0!important}
+body[data-palette="sport"] main>header,body[data-palette="cinema"] main>header,body[data-palette="books"] main>header{border-color:color-mix(in srgb,var(--domain-bright) 38%,transparent)!important}
+body[data-palette="sport"] header,body[data-palette="cinema"] header,body[data-palette="books"] header{color:var(--domain-soft)}
+body[data-palette="sport"] header b,body[data-palette="cinema"] header b,body[data-palette="books"] header b{color:var(--domain-ink)}
+body[data-palette="sport"] .workspace-shortcuts button,body[data-palette="cinema"] .workspace-shortcuts button,body[data-palette="books"] .workspace-shortcuts button{color:var(--domain-soft);border-color:color-mix(in srgb,var(--domain-bright) 28%,transparent)}
+body[data-palette="sport"] .workspace-shortcuts button.active,body[data-palette="cinema"] .workspace-shortcuts button.active,body[data-palette="books"] .workspace-shortcuts button.active{background:var(--domain-bright)!important;border-color:var(--domain-bright)!important;color:var(--domain-deep)!important}
+body[data-palette="sport"] .hamburger,body[data-palette="cinema"] .hamburger,body[data-palette="books"] .hamburger{color:var(--domain-bright)!important}
+body[data-palette="sport"] aside.sun-menu nav button,body[data-palette="cinema"] aside.sun-menu nav button,body[data-palette="books"] aside.sun-menu nav button{color:var(--domain-ink)!important;-webkit-text-fill-color:var(--domain-ink)!important}
+body[data-palette="sport"] aside.sun-menu nav button:hover,body[data-palette="sport"] aside.sun-menu nav button.active,body[data-palette="cinema"] aside.sun-menu nav button:hover,body[data-palette="cinema"] aside.sun-menu nav button.active,body[data-palette="books"] aside.sun-menu nav button:hover,body[data-palette="books"] aside.sun-menu nav button.active{background:var(--domain-bright)!important;color:var(--domain-deep)!important;-webkit-text-fill-color:var(--domain-deep)!important}
+body[data-palette="sport"] aside.sun-menu nav button:before,body[data-palette="cinema"] aside.sun-menu nav button:before,body[data-palette="books"] aside.sun-menu nav button:before{background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--domain-bright) 72%,transparent),color-mix(in srgb,var(--domain-mid) 48%,transparent) 34%,transparent 76%)!important}
+body[data-palette="sport"] aside.sun-menu nav button:after,body[data-palette="cinema"] aside.sun-menu nav button:after,body[data-palette="books"] aside.sun-menu nav button:after{background-image:radial-gradient(circle,var(--domain-bright) 0 1px,transparent 1.8px),radial-gradient(circle,var(--domain-soft) 0 1px,transparent 2px),radial-gradient(circle,var(--domain-mid) 0 1px,transparent 2px)!important}
+body[data-palette="sport"] .btn.primary,body[data-palette="cinema"] .btn.primary,body[data-palette="books"] .btn.primary{background:var(--domain-bright)!important;border-color:var(--domain-bright)!important;color:var(--domain-deep)!important}
+body[data-palette="sport"] .link,body[data-palette="cinema"] .link,body[data-palette="books"] .link{color:var(--domain-bright)}
+body[data-palette="sport"] #toast,body[data-palette="cinema"] #toast,body[data-palette="books"] #toast{background:var(--domain-dark);color:var(--domain-ink);border:1px solid var(--domain-bright)}
+
+/* Use real cover art in the existing media cards, keeping titles readable below. */
+.film-poster.has-poster,.book-cover.has-cover{background:#090708}
+.film-poster.has-poster:before,.book-cover.has-cover:before{display:none}
+.film-poster.has-poster:after,.book-cover.has-cover:after{content:"";position:absolute;inset:38% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,#05030430 48%,#050304b8)}
+.poster-image,.book-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.film-poster.has-poster>b,.film-poster.has-poster>.poster-mark,.book-cover.has-cover>span,.book-cover.has-cover>b,.book-cover.has-cover>small{display:none}
+.film-poster.has-poster>i{z-index:2;padding:5px 7px;background:#08070899;color:#fff}
+.film-poster.has-poster>small{position:relative;z-index:2;align-self:flex-start;padding:5px 7px;background:#08070899;color:#fff}
+.media-title{min-width:0}
+.media-meta h2{line-height:1.2}
+.imdb-rating{display:inline-block;margin-top:6px;color:var(--domain-bright);font-size:10px;text-decoration:none}
+.imdb-rating:hover{text-decoration:underline}
+.media-byline{display:block;margin-top:5px;color:var(--domain-soft);font-size:10px}
+.book-cover.has-cover{margin-right:13px}
+.media-grid{max-width:1240px}
+.media-grid .film-poster,.media-grid .book-cover{height:auto!important;aspect-ratio:2/3}
+body[data-palette="sport"] aside.sun-menu:hover:before,body[data-palette="sport"] aside.sun-menu:focus-within:before,body[data-palette="cinema"] aside.sun-menu:hover:before,body[data-palette="cinema"] aside.sun-menu:focus-within:before,body[data-palette="books"] aside.sun-menu:hover:before,body[data-palette="books"] aside.sun-menu:focus-within:before{background:var(--domain-dark)!important}
+/* Larger Algerian section shortcuts with a contrasting shade from each palette. */
+.workspace-shortcuts{gap:8px!important}
+.workspace-shortcuts button{min-height:42px;padding:10px 14px!important;border:1px solid #778E99!important;border-radius:0!important;background:#445B66!important;color:#FCFCF0!important;font:14px Algerian,serif!important;letter-spacing:.04em!important;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.workspace-shortcuts button:hover{background:#778E99!important;border-color:#61CCFF!important;color:#fff!important;transform:translateY(-1px)}
+.workspace-shortcuts button.active{background:#61CCFF!important;border-color:#61CCFF!important;color:#202D33!important}
+body[data-palette="sport"] .workspace-shortcuts button{background:var(--domain-dark)!important;border-color:color-mix(in srgb,var(--domain-bright) 58%,transparent)!important;color:var(--domain-ink)!important}
+body[data-palette="cinema"] .workspace-shortcuts button{background:var(--domain-dark)!important;border-color:color-mix(in srgb,var(--domain-bright) 58%,transparent)!important;color:var(--domain-ink)!important}
+body[data-palette="books"] .workspace-shortcuts button{background:var(--domain-dark)!important;border-color:color-mix(in srgb,var(--domain-bright) 58%,transparent)!important;color:var(--domain-ink)!important}
+body[data-palette="sport"] .workspace-shortcuts button:hover,body[data-palette="cinema"] .workspace-shortcuts button:hover,body[data-palette="books"] .workspace-shortcuts button:hover{background:var(--domain-mid)!important;border-color:var(--domain-bright)!important;color:var(--domain-ink)!important}
+body[data-palette="sport"] .workspace-shortcuts button.active,body[data-palette="cinema"] .workspace-shortcuts button.active,body[data-palette="books"] .workspace-shortcuts button.active{background:var(--domain-bright)!important;border-color:var(--domain-bright)!important;color:var(--domain-deep)!important}
+@media(max-width:520px){.workspace-shortcuts{gap:4px!important}.workspace-shortcuts button{min-height:40px;padding:8px 10px!important;font-size:12px!important}}
+/* The top-left menu stays a fixed white quarter-circle on every section palette. */
+body[data-palette] aside.sun-menu:before,body[data-palette] aside.sun-menu:hover:before,body[data-palette] aside.sun-menu:focus-within:before{background:#FCFCF0!important}
+body[data-palette] aside.sun-menu .hamburger,body[data-palette] aside.sun-menu:hover .hamburger,body[data-palette] aside.sun-menu:focus-within .hamburger{color:#323303!important}
+body[data-palette] aside.sun-menu .hamburger svg path{stroke:#323303!important}
+body[data-palette] aside.sun-menu nav button{color:#202D33!important;-webkit-text-fill-color:#202D33!important}

@@ -57,7 +57,7 @@ This file records what changed in each work session, why the change was made, ho
 - `node --check scripts/app.js` passed.
 - `git diff --check` reported no whitespace errors. Git emitted only its configured LF-to-CRLF advisory for edited HTML/CSS files.
 - Tried to open the local project for manual browser interaction; the available browser policy blocks `file://` pages, so the X/Cancel clicks and visual menu behavior could not be exercised in-browser in this session.
-- This entry is included in the same commit as the code changes; push status is recorded in the commit follow-up.
+- Code and this log entry were pushed to `origin/main` in commit `45e4237` (`Fix dialog closing and clarify corner menu`).
 
 ### Follow-up
 

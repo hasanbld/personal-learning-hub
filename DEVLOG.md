@@ -41,3 +41,24 @@ This file records what changed in each work session, why the change was made, ho
 - Created the public repository `hasanbld/personal-learning-hub` and pushed the initial version in commit `8452e35`.
 - Added the first dedicated Workspace page and weekly habit tracking in commit `0703500`.
 - Latest source-of-truth commit at the end of this entry: `e2360e6`.
+
+## 2026-12-16 — Dialog dismissal and corner-menu feedback
+
+### Completed
+
+- Moved dialog close handling out of the long document-level click chain and onto the dialog itself in capture phase. X and Cancel now close before page-level handlers can return early or rerender the page.
+- Prevented the close controls from submitting their forms, gave the X controls an accessible label, and added a Cancel button to the weekly-goal dialog.
+- Made Escape close an open dialog through its native cancel event, while keeping backdrop dismissal.
+- Kept the top-left menu's white quarter-circle and existing size/arc layout. Added a small hover/focus halo, staggered outward motion on its three curved strokes, visible keyboard focus, a current-section marker, and clearer hover/active styling for its links.
+- Added a short tooltip and matching accessible label update for the quick-navigation trigger. Reduced-motion settings shorten the new transitions.
+
+### Verification and publishing
+
+- `node --check scripts/app.js` passed.
+- `git diff --check` reported no whitespace errors. Git emitted only its configured LF-to-CRLF advisory for edited HTML/CSS files.
+- Tried to open the local project for manual browser interaction; the available browser policy blocks `file://` pages, so the X/Cancel clicks and visual menu behavior could not be exercised in-browser in this session.
+- This entry is included in the same commit as the code changes; push status is recorded in the commit follow-up.
+
+### Follow-up
+
+- Manually open `index.html` in the user's browser and confirm X, Cancel, Escape, outside-click dismissal, and the menu hover/click states.

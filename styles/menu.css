@@ -223,3 +223,103 @@ aside.sun-menu.is-open nav.sun-nav button::after {
   aside.sun-menu:hover nav.sun-nav button::before,
   aside.sun-menu:hover nav.sun-nav button::after { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* Give the corner navigation an obvious, palette-independent response to hover, focus, and click. */
+.sun-trigger {
+  isolation: isolate;
+  cursor: pointer !important;
+}
+
+.sun-trigger::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #62631718 0, #6263170a 58%, transparent 76%);
+  opacity: 0;
+  transform: scale(.72);
+  transition: opacity 220ms ease, transform 300ms cubic-bezier(.2,.75,.2,1);
+  pointer-events: none;
+}
+
+.sun-menu:hover .sun-trigger::before,
+.sun-menu.is-open .sun-trigger::before,
+.sun-menu:focus-within .sun-trigger::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sun-trigger:focus-visible {
+  outline: 2px solid #626317 !important;
+  outline-offset: -5px !important;
+}
+
+.hamburger svg path {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  transition: transform 260ms cubic-bezier(.2,.75,.2,1), stroke-width 180ms ease;
+}
+
+.sun-menu:hover .hamburger svg path,
+.sun-menu.is-open .hamburger svg path,
+.sun-menu:focus-within .hamburger svg path {
+  stroke-width: 2.15 !important;
+}
+
+.sun-menu:hover .hamburger svg path:nth-child(1),
+.sun-menu.is-open .hamburger svg path:nth-child(1),
+.sun-menu:focus-within .hamburger svg path:nth-child(1) {
+  transform: translate(-.3px, .3px) scale(1.035);
+}
+
+.sun-menu:hover .hamburger svg path:nth-child(2),
+.sun-menu.is-open .hamburger svg path:nth-child(2),
+.sun-menu:focus-within .hamburger svg path:nth-child(2) {
+  transform: translate(-.55px, .55px) scale(1.11);
+  transition-delay: 35ms;
+}
+
+.sun-menu:hover .hamburger svg path:nth-child(3),
+.sun-menu.is-open .hamburger svg path:nth-child(3),
+.sun-menu:focus-within .hamburger svg path:nth-child(3) {
+  transform: translate(-.8px, .8px) scale(1.19);
+  transition-delay: 70ms;
+}
+
+.sun-trigger:active .hamburger {
+  transform: scale(.9);
+  transition: transform 90ms ease;
+}
+
+.sun-menu:has(.sun-nav button.active) .sun-trigger::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #FCFCF0;
+  border-radius: 50%;
+  background: #626317;
+  box-shadow: 0 0 0 1px #626317;
+  pointer-events: none;
+}
+
+.sun-menu nav.sun-nav button.active,
+.sun-menu nav.sun-nav button:hover {
+  background: #DCEEF5 !important;
+  box-shadow: inset 2px 0 #626317 !important;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.sun-menu nav.sun-nav button:focus-visible {
+  outline: 2px solid #626317 !important;
+  outline-offset: 1px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-trigger::before,
+  .hamburger svg path,
+  .sun-menu nav.sun-nav button { transition-duration: 1ms !important; }
+}
